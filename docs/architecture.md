@@ -68,7 +68,7 @@ Swagger は NestJS の `@nestjs/swagger` でコードから自動生成してい
 
 ## サンプルデータとマスターデータ
 
-今の `prisma/seed.ts` はローカル確認用のサンプルデータです。`Person` をすべて削除してから入れ直すので、起動時には実行しません。
+今の `prisma/seed.ts` はローカル確認用のサンプルデータです。`Person` をすべて削除してから入れ直すので、起動時には実行しません。起動中の API が使わない seed の読み取りは、`src` に置かず `apps/backend/prisma/` に置きます。
 
 ```bash
 docker compose exec backend npx prisma db seed
@@ -77,3 +77,26 @@ docker compose exec backend npx prisma db seed
 マスターデータを seed で入れるときは、API が登録するテーブルとは別のテーブルにします。`seed.ts` ではこちらで決めた `id` を `upsert` し、廃止は行を消さず `deletedAt` を更新します。すでにその `id` を参照している行は残ります。ローカル確認用のサンプルは `prisma/seed-dev.ts` に分け、必要なときだけコマンドで実行します。起動時には実行しません。
 
 backend コンテナは、プロセスの起動前に `prisma migrate deploy` を実行します。適用済みの migration は再実行しません。新しい migration ファイルを作るときは `prisma migrate dev` を使います。
+
+## 他のフレームワークとの比較
+
+### フロントエンド
+
+Next.js にしたのは、ルーティングと metadata（OGP）を画面側に置き、データの取得はブラウザから NestJS へ分けるためです。Vite の React だけだと、ファイルの配置がルートになることと、ページごとの title と description は標準では付きません。画面のまとまりを Bulletproof React の `features/` にするのは、ルーティングの `app/` と機能のコードを分けるためです。
+
+- Next.js が決めているのは、`app/` がルーティングであることです。`features/` は Bulletproof の置き方で、Next.js の必須ではありません。
+- Vue の Nuxt にすると、ルーティングは `pages/` になります。画面のまとまりは `features/` のまま置けます。ルーティングと OGP も持てます。
+- Angular にすると、機能フォルダがフレームワークの単位になります。`src/app/<機能名>/` の中にコンポーネントとサービスを置きます。NestJS の機能モジュールに近い並びです。
+- Astro は、記事やランディングページを中心にします。ページは `src/pages/` で、React の部品はページの一部に置きます。アプリ全体を `features/` にまとめる構成ではありません。
+- SvelteKit は、小さなアプリから中規模のアプリまでよく使われます。ルーティングは `src/routes/` で、画面の部品はルートの隣か `src/lib/` に置きます。アプリ全体を `features/` にまとめる構成ではありません。
+- Hugo と Eleventy は、記事やドキュメントの静的サイトでよく使われます。Hugo は `content/` と `layouts/`、Eleventy は Markdown とテンプレートです。`features/` でアプリ全体をまとめる構成ではありません。
+
+### バックエンド
+
+このスターターは、フロントと同じ TypeScript のモノレポにするため NestJS にしています。フォルダは NestJS の標準に従います。機能が外側で、その中が Controller、Service、Repository です。リクエストは Controller、ユースケースは Service、データベースは Repository の順です。この順は、フレームワークを変えても同じです。言語は、フレームワークと一緒に変わることが多いです。
+
+- Spring Boot（Java）の企業案件では、外側が `controller`、`service`、`repository` になり、クラス名が機能名になることが多いです。機能を外側にする形もあります。
+- .NET（C#）は、機能フォルダにまとめる縦割りなら NestJS に近いです。Domain、Application、Infrastructure、Api のプロジェクトに分ける形では、1つの機能フォルダには収まりません。
+- Ruby on Rails（Ruby）、Laravel（PHP）、Django（Python）は、画面のテンプレートとデータベースを同じアプリに持ちます。フォルダは model、view、controller です。このスターターのように画面を Next.js、API を NestJS に分ける形とは違います。小さなアプリにも大きなアプリにも使われます。
+- Go（Gin、Echo、標準ライブラリの `net/http`）は、API を書きます。フォルダの並びはフレームワークが決めません。`internal/<機能名>/` に入口と処理を置く形と、`handler`、`service`、`repository` を外側に置く形の両方があります。画面のテンプレートは同じアプリに持たないことが多いです。小さなサービスにも大きなサービスにも使われます。
+- FastAPI（Python）は、API を中心にします。Django のような model、view、controller の並びはありません。`routers/` に機能ごとの入口を置き、処理とデータベースはその隣か、層のフォルダに分けます。画面のテンプレートを同じアプリに持つ必要はありません。小さな API にも大きな API にも使われます。
