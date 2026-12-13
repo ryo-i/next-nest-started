@@ -28,6 +28,8 @@ Next.js の App Router はルーティングと metadata（OGP）に使います
 import { Persons } from "@/features/persons";
 ```
 
+トップページの人物一覧の下には、`@/features/interactive-demo` から呼び出す 3D・サウンドデモがあります。`src/features/interactive-demo/components/InteractiveDemo.tsx` がブラウザで `lib/cube-demo.ts` を読み込み、Three.js で描画し、サウンドをオンにしたときだけ Tone.js で発音します。デモに API や静的なモデル・音声ファイルは不要です。確認手順は [ローカル開発の補足](../../docs/local.md#3dサウンドデモの確認) を参照してください。
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

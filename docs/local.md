@@ -2,6 +2,19 @@
 
 通常の起動はルートの README のとおり、`docker compose up --build` です。
 
+## 3D・サウンドデモの確認
+
+`http://localhost:3000` の人物一覧の下にあります。「サウンド」をオンにして、立方体をクリック・タップしてください。キーボードでは立方体にフォーカスして Enter または Space を押します。WebGL 2 を使えないブラウザでは、デモの代わりに案内が表示されます。
+
+デモだけなら、`npm ci` のあとリポジトリルートで `npm run dev --workspace=apps/frontend` を実行すれば確認できます。バックエンド未起動時は人物一覧にエラーが出ますが、デモは独立して動きます。
+
+デモの Playwright テストは人物 API をモックし、音のオン・オフ、押したときの反応、WebGL 2 非対応時の表示を確認します。
+
+```bash
+npm exec --workspace=apps/frontend -- playwright install chromium
+npm run test:e2e --workspace=apps/frontend -- interactive-demo.spec.ts
+```
+
 ## Swagger が開かないとき
 
 通常は `http://localhost:3001/api` を開きます。404 になる場合は、DB を Docker で起動したまま backend だけローカル起動に切り替えます。

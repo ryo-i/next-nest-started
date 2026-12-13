@@ -38,7 +38,7 @@ title と description はページの metadata に置きます。`og:title` と 
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
-- `app/page.tsx` : ページ（Server Component）。`@/features/persons` から `Persons` を呼ぶ
+- `app/page.tsx` : トップページ（Server Component）。人物一覧と 3D・サウンドデモを各 feature の公開口から呼ぶ
 - `features/persons/index.ts` : feature の公開口。`"use client"` の境界にし、ページ本体は Server Component のままにする
 - `features/persons/components/Persons.tsx` : ロジックを持つラッパーコンポーネント
 - `features/persons/components/PersonsStatus.tsx` : loading / error の表示コンポーネント
@@ -56,6 +56,15 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - フォーム: React Hook Form + Zod
 - UI 部品: shadcn/ui（Tailwind と相性が良い）
 - 認証: Auth.js（ログインを足すとき）
+
+### 3D・サウンドデモ
+
+Web 専用のため、`apps/frontend/src/features/interactive-demo/` に実装をまとめます。ページは `index.ts` の公開口だけを使います。
+
+- `components/InteractiveDemo.tsx`：Client Component。マウント後にデモを動的に読み込み、アンマウント時に描画・イベント・音声のリソースを片付けます。
+- `lib/cube-demo.ts`：Three.js で立方体を描画し、押した位置が立方体に当たったかを判定します。「サウンド」をオンにする操作で Web Audio を開始し、有効な間だけ Tone.js で音を合成します。端末で視差効果を減らす設定が有効なら、回転や揺れを停止します。
+
+`next-expo-nest-started` から Web 版を移植しています。このリポジトリには Web 以外の呼び出し元がないため、別の workspace パッケージ、WebView、HTML の生成処理はありません。モデル・音声ファイル、NestJS の API や DB も不要です。
 
 ## API 型（OpenAPI）
 

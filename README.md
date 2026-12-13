@@ -1,6 +1,6 @@
 # Next.js + NestJS スターターキット
 
-TypeScript だけでフルスタックアプリを足していくための土台です。人物の一覧取得と登録まで入っています。
+TypeScript だけでフルスタックアプリを足していくための土台です。人物の一覧取得・登録と、ブラウザで動く 3D・サウンドデモが入っています。
 
 - フロントエンド：Next.js 15（App Router / Bulletproof React）
 - バックエンド：NestJS 11（レイヤードアーキテクチャ）
@@ -29,6 +29,12 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - バックエンドは `apps/backend/src/<機能名>/` に Controller、Service、Repository、DTO を置きます。作ったモジュールは `AppModule` に import します。
 - フロントは `apps/frontend/src/features/<機能名>/` に api、components、hooks、types と公開口の `index.ts` を置きます。`app/` のページは Server Component のまま、公開口から画面を呼びます。
 - API を変えたあとは `npm run generate:api` で、フロントの型を OpenAPI から更新します。
+
+### 3D・サウンドデモ
+
+トップページの人物一覧の下に、Three.js で描画した立方体が回転します。立方体をクリック・タップすると揺れ、「サウンド」をオンにしてから押すと Tone.js で合成した音が鳴ります。音は初期状態ではオフです。
+
+デモは `apps/frontend/src/features/interactive-demo/` にあり、API・DB やモデル・音声ファイルは使いません。構成は [docs/architecture.md](docs/architecture.md#3dサウンドデモ)、ブラウザでの確認方法は [docs/local.md](docs/local.md#3dサウンドデモの確認) を参照してください。
 
 ### デプロイ
 
@@ -61,8 +67,9 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 │       │   ├── app/                  # Next.js ルーティング
 │       │   │   ├── page.tsx
 │       │   │   └── layout.tsx
-│       │   ├── features/persons/     # Bulletproof（feature-based）
-│       │   │   └── index.ts          # feature の公開口
+│       │   ├── features/
+│       │   │   ├── persons/          # 人物一覧
+│       │   │   └── interactive-demo/ # 3D 描画とサウンド
 │       │   └── lib/                  # 共通 axios・OpenAPI生成型
 │       └── e2e/                      # PlaywrightによるE2E
 ├── docs/
@@ -125,6 +132,7 @@ npm run test:e2e --workspace=apps/frontend     # Playwright
 | カテゴリ           | 技術                                           |
 | ------------------ | ---------------------------------------------- |
 | フロントエンド     | Next.js 15、React 19、TypeScript、Tailwind CSS |
+| 3D・サウンド       | Three.js、Tone.js                             |
 | バックエンド       | NestJS 11、TypeScript                          |
 | DB                 | PostgreSQL 16、Prisma                          |
 | テスト（フロント） | Vitest、React Testing Library、Playwright      |
