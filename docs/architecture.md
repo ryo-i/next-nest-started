@@ -38,6 +38,7 @@ title と description はページの metadata に置きます。`og:title` と 
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
+- `app/layout.tsx` : ルート layout。`lang="ja"`、サイト名の metadata
 - `app/page.tsx` : トップページ（Server Component）。人物一覧と 3D・サウンドデモを各 feature の公開口から呼ぶ
 - `features/persons/index.ts` : feature の公開口。`"use client"` の境界にし、ページ本体は Server Component のままにする
 - `features/persons/components/Persons.tsx` : ロジックを持つラッパーコンポーネント
@@ -75,7 +76,7 @@ backend DTO / Swagger
   → axios（通信）
 ```
 
-フロントの API 型は OpenAPI から生成します。backend の API を変えたら `npm run generate:api` で同期します。axios は通信担当のままです。バックエンドのドメイン型は `persons/person.ts` に置きます。
+フロントの API 型は OpenAPI から生成します。feature の `types/` はその生成型を再エクスポートし、同じフィールドを手では書きません。backend の API を変えたら `npm run generate:api` で同期します。axios は通信担当のままです。バックエンドのドメイン型は `persons/person.ts` に置きます。
 
 Swagger は NestJS の `@nestjs/swagger` でコードから自動生成しています。`POST /persons` は `CreatePersonDto` を使い、`ValidationPipe` が不要な項目の除去と型変換をします。
 

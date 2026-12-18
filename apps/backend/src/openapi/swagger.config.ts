@@ -5,8 +5,8 @@ import { PersonResponseDto } from '../persons/dto/person-response.dto';
 
 export function buildSwaggerConfig() {
   return new DocumentBuilder()
-    .setTitle('NextNest API')
-    .setDescription('Next.js + NestJS starter kit API')
+    .setTitle('Next.js + NestJS スターター API')
+    .setDescription('人物の一覧と登録を返す API')
     .setVersion('1.0')
     .build();
 }

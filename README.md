@@ -6,7 +6,7 @@ TypeScript だけでフルスタックアプリを足していくための土台
 - バックエンド：NestJS 11（レイヤードアーキテクチャ）
 - DB：PostgreSQL + Prisma
 - API 型：OpenAPI（フロント） / DTO とドメイン型（バックエンド）
-- CI：GitHub Actions で unit / e2e を実行
+- CI：GitHub Actions で lint、ビルド、unit / e2e を実行
 - API ドキュメント：Swagger（`/api`）
 - DB GUI：Prisma Studio
 - UIカタログ：Storybook
@@ -20,15 +20,15 @@ PersonsController → PersonsService → PersonsRepository → Prisma
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
-ファイルの役割、未導入ライブラリの候補、サンプルデータとマスターデータの分け方は [docs/architecture.md](docs/architecture.md) にあります。
+ファイルの役割、未導入ライブラリの候補、サンプルデータとマスターデータの分け方は [docs/architecture.md](docs/architecture.md) にあります。テスト、Swagger、Storybook をいつ足すかは [docs/checks.md](docs/checks.md) にあります。
 
 ### 機能の追加
 
-次の機能も `persons` と同じ形で足します。
+このリポジトリを複製して新しいアプリを作るときは、Swagger の題名と説明、`layout.tsx` の title と description、README の題名をそのアプリのものにします。次の機能も `persons` と同じ形で足します。
 
 - バックエンドは `apps/backend/src/<機能名>/` に Controller、Service、Repository、DTO を置きます。作ったモジュールは `AppModule` に import します。
 - フロントは `apps/frontend/src/features/<機能名>/` に api、components、hooks、types と公開口の `index.ts` を置きます。`app/` のページは Server Component のまま、公開口から画面を呼びます。
-- API を変えたあとは `npm run generate:api` で、フロントの型を OpenAPI から更新します。
+- API を変えたあとは `npm run generate:api` で、フロントの型を OpenAPI から更新します。feature の `types/` はその生成型を再エクスポートし、同じフィールドは手で書きません。
 
 ### 3D・サウンドデモ
 
@@ -74,6 +74,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 │       └── e2e/                      # PlaywrightによるE2E
 ├── docs/
 │   ├── architecture.md               # 構成とデータの置き方
+│   ├── checks.md                     # テスト、Swagger、Storybook をいつ更新するか
 │   ├── deploy.md                     # デプロイ先の検討
 │   ├── deploy-vercel.md              # Vercel と Neon に出す手順
 │   └── local.md                      # 起動の補足
@@ -118,7 +119,7 @@ Swagger が開かないとき、Studio の接続、Storybook の中身は [docs/
 
 ## テスト
 
-コミット時はフロントとバックのユニットテストが走り、失敗するとコミットできません。GitHub Actions では unit と e2e の両方を実行します。
+コミット時はフロントとバックのユニットテストが走り、失敗するとコミットできません。GitHub Actions では unit と e2e の両方を実行します。足す範囲は [docs/checks.md](docs/checks.md) にあります。
 
 ```bash
 npm run test --workspace=apps/backend
