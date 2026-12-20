@@ -81,7 +81,6 @@ npm run storybook
 - URL: `http://localhost:6006`
 - Story は `PersonsView` と `PersonsStatus` を登録しています
 - addon は最小限で `@storybook/addon-essentials` のみを使っています
-- バージョンは `8.6.18` に固定しています
 - 実行場所はリポジトリのルートです（backend ディレクトリからは実行しません）
 - `features/persons` の `Persons.tsx` は hook を使うラッパーにして、Storybook では副作用のない `PersonsView` と `PersonsStatus` を見せています
 - loading / error は `resourceLabel` を props で受け、別画面でも流用しやすい形にしています
